@@ -1,0 +1,7 @@
+configuration:
+  server_password:
+    name: Server password
+    description: >-
+      Optional fixed password for the OpenCode server. Leave empty to generate
+      a random password once and store it in /data. Changing it signs out every
+      paired device.
