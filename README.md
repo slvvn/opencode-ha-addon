@@ -32,6 +32,7 @@ Then install **OpenCode Server**, optionally set a password in its
 | Option            | Required | Description                                                                 |
 | ----------------- | -------- | --------------------------------------------------------------------------- |
 | `server_password` | no       | Fixed server password. Leave empty to generate one on first start and reuse it (stored in `/data/server_password`). |
+| `cors_origins`    | no       | Comma-separated browser origins allowed to call the server, e.g. `https://opencode.example.com`. Use origin only, no path or trailing slash. |
 
 The server listens on port **4096** (`http://<home-assistant-ip>:4096`). The
 password is printed in the app log on every start.
@@ -75,10 +76,16 @@ OPENCODE_PASSWORD='<server-password>' opencode --server http://<home-assistant-i
 The app only exposes plain HTTP. Do **not** forward port 4096 directly to the
 internet; put HTTPS/VPN in front. Options:
 
-- **Existing Cloudflare Tunnel** (e.g. the `Cloudflared` app): add a public
-  hostname in the Cloudflare dashboard that routes to `http://<home-assistant-ip>:4096`.
-  Use `https://<that-hostname>` for the web UI and pairing links. Cloudflare
-  terminates TLS and can see the traffic.
+- **Existing Cloudflare Tunnel** (e.g. the `Cloudflared` app): in the Cloudflare
+  Zero Trust dashboard, open your tunnel → **Configure** → **Public Hostname**
+  → add e.g. `opencode.example.com` with service type `HTTP` and URL
+  `http://<home-assistant-ip>:4096`. Cloudflare creates the DNS record.
+  Then set `cors_origins` in the app's Configuration to
+  `https://opencode.example.com` and restart the app. Use
+  `https://opencode.example.com` for the web UI and pairing links. Cloudflare
+  terminates TLS and can see the traffic; do not put Cloudflare Access in front
+  of this hostname if you want to use the OpenCode mobile app, because its API
+  requests cannot complete an interactive browser login.
 - **Tailscale / WireGuard** — reach `http://<home-assistant-ip>:4096` over your
   private VPN without exposing anything publicly.
 

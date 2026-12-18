@@ -5,3 +5,10 @@ configuration:
       Optional fixed password for the OpenCode server. Leave empty to generate
       a random password once and store it in /data. Changing it signs out every
       paired device.
+  cors_origins:
+    name: Allowed CORS origins
+    description: >-
+      Optional comma-separated origins allowed to call the server from a
+      browser, for example https://opencode.example.com when using a reverse
+      proxy or tunnel. Use origin only (scheme and host), no path or trailing
+      slash.

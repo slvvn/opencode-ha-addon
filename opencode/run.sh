@@ -12,8 +12,10 @@ export XDG_STATE_HOME=/data/.local/state
 mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" /data/workspace
 
 PASSWORD=""
+CORS_ORIGINS=""
 if [ -f /data/options.json ]; then
   PASSWORD=$(jq -r '.server_password // empty' /data/options.json 2>/dev/null || true)
+  CORS_ORIGINS=$(jq -r '.cors_origins // empty' /data/options.json 2>/dev/null || true)
 fi
 
 if [ -z "$PASSWORD" ]; then
@@ -33,4 +35,18 @@ echo "[opencode-server] Workspace: /data/workspace"
 echo "[opencode-server] Server password: $PASSWORD"
 
 cd /data/workspace
-exec opencode serve --hostname 0.0.0.0 --port 4096
+
+set -- serve --hostname 0.0.0.0 --port 4096
+if [ -n "$CORS_ORIGINS" ]; then
+  OLD_IFS=$IFS
+  IFS=,
+  for ORIGIN in $CORS_ORIGINS; do
+    ORIGIN=$(printf '%s' "$ORIGIN" | tr -d ' ')
+    if [ -n "$ORIGIN" ]; then
+      set -- "$@" --cors "$ORIGIN"
+    fi
+  done
+  IFS=$OLD_IFS
+fi
+
+exec opencode "$@"
