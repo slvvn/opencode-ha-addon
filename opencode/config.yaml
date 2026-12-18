@@ -1,5 +1,5 @@
 name: OpenCode Server
-version: "1.0.1"
+version: "1.0.2"
 slug: opencode_server
 description: Official OpenCode server, isolated from Home Assistant
 url: https://github.com/slvvn/opencode-ha-addon
@@ -9,11 +9,6 @@ arch:
 startup: application
 boot: auto
 init: false
-ports:
-  "4096/tcp": 4096
-ports_description:
-  "4096/tcp": OpenCode server (HTTP API and web UI)
-webui: http://[HOST]:[PORT:4096]/
 options:
   server_password: ""
   cors_origins: ""

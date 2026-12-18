@@ -32,7 +32,6 @@ export OPENCODE_PASSWORD="$PASSWORD"
 
 echo "[opencode-server] Starting OpenCode server on 0.0.0.0:4096"
 echo "[opencode-server] Workspace: /data/workspace"
-echo "[opencode-server] Server password: $PASSWORD"
 
 cd /data/workspace
 

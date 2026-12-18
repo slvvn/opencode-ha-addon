@@ -34,8 +34,10 @@ Then install **OpenCode Server**, optionally set a password in its
 | `server_password` | no       | Fixed server password. Leave empty to generate one on first start and reuse it (stored in `/data/server_password`). |
 | `cors_origins`    | no       | Comma-separated browser origins allowed to call the server, e.g. `https://opencode.example.com`. Use origin only, no path or trailing slash. |
 
-The server listens on port **4096** (`http://<home-assistant-ip>:4096`). The
-password is printed in the app log on every start.
+No LAN port is published: the server is reachable only from other add-ons on
+the internal Docker network (e.g. the Cloudflare tunnel connector at
+`http://0ad2d6c0-opencode-server:4096`). The generated password is stored in
+`/data/server_password` and is no longer echoed to the log.
 
 Changing the password signs out every paired device.
 
